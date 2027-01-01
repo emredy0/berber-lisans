@@ -22,7 +22,7 @@ details{margin-top:18px;font-size:13px;color:#9399b2}summary{cursor:pointer}
 <h2>🔑 LİSANS PANELİ</h2>
 <label>Cihaz Kodu (HWID)</label><input id="hwid" placeholder="Müşterinin makine kimliği">
 <label>Bitiş Tarihi</label><input type="date" id="d">
-<div class="g"><button class="p" onclick="pre(30)">1 Ay</button><button class="p" onclick="pre(180)">6 Ay</button><button class="p" onclick="pre(365)">1 Yıl</button><button class="p" onclick="pre(-1)">♾️ Sınırsız</button></div>
+<div class="g"><button class="p" onclick="pre(30)">1 Ay</button><button class="p" onclick="pre(180)">6 Ay</button><button class="p" onclick="pre(365)">1 Yıl</button><button class="p" onclick="pre(36500)">♾️ Sınırsız (100 Yıl)</button></div>
 <div class="i" id="info"></div>
 <button class="go" onclick="gen()">ANAHTAR OLUŞTUR</button>
 <div id="r" onclick="cp()"></div>
@@ -35,8 +35,8 @@ const $=id=>document.getElementById(id);let unl=false;
 $('pk').value=localStorage.getItem('dy_pk')||'';if(!$('pk').value)$('kd').open=true;
 $('d').valueAsDate=new Date();
 function sv(){localStorage.setItem('dy_pk',$('pk').value.trim());alert('Kaydedildi');}
-function pre(n){unl=n<0;const x=new Date();if(!unl)x.setDate(x.getDate()+n);$('d').valueAsDate=x;upd();}
-function upd(){const i=$('info');if(unl){i.textContent='♾️ SINIRSIZ LİSANS';return;}const f=Math.ceil((new Date($('d').value)-new Date())/864e5);i.textContent=f>=0?'✅ '+f+' günlük lisans':'⚠️ Geçersiz tarih';}
+function pre(n){unl=false;const x=new Date();x.setDate(x.getDate()+n);$('d').valueAsDate=x;upd();}
+function upd(){const i=$('info');if(unl){i.textContent='♾️ SINIRSIZ LİSANS';return;}const f=Math.ceil((new Date($('d').value)-new Date())/864e5);i.textContent=f>=30000?'♾️ Sınırsız (yaklaşık 100 yıl)':f>=0?'✅ '+f+' günlük lisans':'⚠️ Geçersiz tarih';}
 $('d').addEventListener('change',()=>{unl=false;upd();});
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function gen(){
