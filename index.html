@@ -1,56 +1,218 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<meta name="robots" content="noindex,nofollow">
 <title>Lisans Paneli</title>
 <style>
-:root{--bg:#1e1e2e;--card:#2b2b3b;--accent:#8839ef;--text:#cdd6f4;--green:#a6e3a1}
-body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:10px}
-.container{background:var(--card);padding:25px;border-radius:20px;width:100%;max-width:420px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-h2{text-align:center;color:var(--accent);margin:0 0 20px}
-label{display:block;margin-bottom:8px;font-weight:bold;font-size:14px}
-input,textarea{width:100%;padding:12px;margin-bottom:16px;border-radius:10px;border:none;background:#181825;color:#fff;box-sizing:border-box;font-size:15px;text-align:center}
-textarea{font-family:monospace;font-size:12px;height:70px}
-.g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
-button{padding:12px;border:none;border-radius:10px;cursor:pointer;font-weight:bold}
-.p{background:#45475a;color:#fff;font-size:12px}.go{background:var(--accent);color:#fff;width:100%;font-size:16px;padding:15px}
-#r{background:#11111b;color:var(--green);padding:15px;border-radius:10px;text-align:center;font-family:monospace;font-size:13px;margin-top:16px;word-break:break-all;display:none;border:1px dashed var(--green)}
-.i{text-align:center;font-size:13px;color:#9399b2;min-height:22px;margin-bottom:10px}
-details{margin-top:18px;font-size:13px;color:#9399b2}summary{cursor:pointer}
-</style></head><body>
-<div class="container">
-<h2>🔑 LİSANS PANELİ</h2>
-<label>Cihaz Kodu (HWID)</label><input id="hwid" placeholder="Müşterinin makine kimliği">
-<label>Bitiş Tarihi</label><input type="date" id="d">
-<div class="g"><button class="p" onclick="pre(30)">1 Ay</button><button class="p" onclick="pre(180)">6 Ay</button><button class="p" onclick="pre(365)">1 Yıl</button><button class="p" onclick="pre(36500)">♾️ Sınırsız (100 Yıl)</button></div>
-<div class="i" id="info"></div>
-<button class="go" onclick="gen()">ANAHTAR OLUŞTUR</button>
-<div id="r" onclick="cp()"></div>
-<details id="kd"><summary>Özel anahtar (yalnızca bu cihazda saklanır)</summary>
-<p>Özel anahtarı bir kez yapıştırın. Bu sayfada veya depoda saklanmaz; tarayıcınızın yerel belleğinde durur.</p>
-<textarea id="pk" placeholder="Özel anahtar..."></textarea><button class="p" style="width:100%" onclick="sv()">Kaydet</button></details>
+:root{--bg:#0b1020;--card:#141b3a;--card2:#0f1530;--line:#263057;--tx:#e9ecf8;--mut:#9aa4c7;--a:#6d7cff;--b:#22d3ee;--ok:#34d399;--err:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding:28px 14px;position:relative;overflow-x:hidden}
+body:before,body:after{content:'';position:fixed;border-radius:50%;filter:blur(120px);opacity:.3;z-index:0;pointer-events:none}
+body:before{width:460px;height:460px;background:var(--a);top:-150px;left:-120px}
+body:after{width:420px;height:420px;background:var(--b);bottom:-150px;right:-120px;opacity:.2}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto}
+.head{text-align:center;margin-bottom:22px}
+.logo{width:56px;height:56px;border-radius:16px;margin:0 auto 12px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:26px;box-shadow:0 12px 30px rgba(109,124,255,.4)}
+h1{font-size:24px;letter-spacing:-.3px}
+.head p{color:var(--mut);font-size:14px;margin-top:4px}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+label{display:flex;justify-content:space-between;font-weight:600;font-size:13px;color:var(--mut);margin:0 0 8px;letter-spacing:.3px;text-transform:uppercase}
+label small{text-transform:none;font-weight:400;letter-spacing:0}
+input,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0f26;color:var(--tx);font-size:15px;outline:none;transition:.2s;font-family:inherit}
+input:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(109,124,255,.2)}
+input#hwid{font-family:Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+input[type=date]{color-scheme:dark}
+.f{margin-bottom:18px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.seg button{padding:11px 4px;border:1px solid var(--line);background:#0a0f26;color:var(--tx);border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.seg button:hover{border-color:var(--a)}
+.seg button.on{background:linear-gradient(135deg,rgba(109,124,255,.3),rgba(34,211,238,.2));border-color:var(--a)}
+.info{font-size:13.5px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--mut);text-align:center;margin-bottom:18px;min-height:40px;display:flex;align-items:center;justify-content:center}
+.info.ok{color:var(--ok)}.info.err{color:var(--err)}
+.go{width:100%;padding:15px;border:0;border-radius:14px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--a),#8b5cf6);box-shadow:0 10px 28px rgba(109,124,255,.35);transition:.2s}
+.go:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(109,124,255,.5)}
+.go:active{transform:none}
+#res{display:none;margin-top:20px;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.06);border-radius:14px;padding:16px}
+#res .t{font-size:12px;color:var(--ok);font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+#key{font-family:Consolas,monospace;font-size:13px;word-break:break-all;background:#070b1e;padding:12px;border-radius:10px;user-select:all;margin-bottom:12px}
+.row{display:flex;gap:8px}
+.mini{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0a0f26;color:var(--tx);font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
+.mini:hover{border-color:var(--ok)}
+.mini.pri{background:var(--ok);color:#052e1d;border-color:var(--ok)}
+.sec{margin-top:18px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+details summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:'+';color:var(--b);font-size:20px}
+details[open] summary:after{content:'–'}
+details .in{padding:0 0 16px;color:var(--mut);font-size:13px}
+details .in p{margin-bottom:10px}
+textarea{font-family:Consolas,monospace;font-size:12px;height:84px;resize:vertical;margin-bottom:10px}
+.hist{max-height:220px;overflow:auto}
+.h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12.5px}
+.h:first-child{border-top:0}
+.h b{font-family:Consolas,monospace;color:var(--tx);display:block;font-size:12.5px}
+.h span{color:var(--mut)}
+.h button{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#0a0f26;color:var(--tx);cursor:pointer;font-size:12px}
+.h button:hover{border-color:var(--a)}
+.lk{color:var(--err);background:none;border:0;cursor:pointer;font-size:12px;text-decoration:underline}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:#1c2450;border:1px solid var(--a);padding:12px 20px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.err{border-color:var(--err)}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo">🔑</div>
+    <h1>Lisans Paneli</h1>
+    <p>Müşteri cihazına özel lisans anahtarı üretin</p>
+  </div>
+
+  <div class="card">
+    <div class="f">
+      <label for="hwid">Cihaz kodu <small>müşteriden gelen</small></label>
+      <input id="hwid" placeholder="Örn: 5F8668A13246C840" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="f">
+      <label for="d">Bitiş tarihi</label>
+      <input type="date" id="d">
+    </div>
+
+    <div class="seg">
+      <button data-n="30" onclick="pre(30,this)">1 Ay</button>
+      <button data-n="180" onclick="pre(180,this)">6 Ay</button>
+      <button data-n="365" onclick="pre(365,this)">1 Yıl</button>
+      <button data-n="36500" onclick="pre(36500,this)">♾️ Sınırsız</button>
+    </div>
+    <div class="info" id="info"></div>
+
+    <button class="go" onclick="gen()">Anahtar Oluştur</button>
+
+    <div id="res">
+      <div class="t"><span>✔ Lisans anahtarı hazır</span><span id="resExp"></span></div>
+      <div id="key"></div>
+      <div class="row">
+        <button class="mini pri" onclick="cp()">📋 Kopyala</button>
+        <button class="mini" onclick="share()">📤 Paylaş</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <details id="hd">
+      <summary>Son üretilenler</summary>
+      <div class="in">
+        <div class="hist" id="hist"></div>
+        <button class="lk" onclick="clr()">Geçmişi temizle</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="sec">
+    <details id="kd">
+      <summary>Özel anahtar <span style="color:var(--mut);font-weight:400;font-size:12px" id="kst"></span></summary>
+      <div class="in">
+        <p>Özel anahtarı bir kez yapıştırın. Bu sayfada veya depoda saklanmaz, yalnızca bu tarayıcının yerel belleğinde durur.</p>
+        <textarea id="pk" placeholder="Özel anahtar..."></textarea>
+        <button class="mini pri" style="width:100%" onclick="sv()">Kaydet</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="foot">Anahtar, cihaz koduna ve tarihe özel imzalanır. Başka bilgisayarda çalışmaz.</div>
 </div>
+<div id="toast"></div>
+
 <script>
-const $=id=>document.getElementById(id);let unl=false;
-$('pk').value=localStorage.getItem('dy_pk')||'';if(!$('pk').value)$('kd').open=true;
+const $=id=>document.getElementById(id);
+let tt;
+function toast(m,e){const t=$('toast');t.textContent=m;t.className='show'+(e?' err':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',2600);}
+function pkState(){const h=!!localStorage.getItem('dy_pk');$('kst').textContent=h?'· kayıtlı ✔':'· kayıtlı değil';if(!h)$('kd').open=true;}
+$('pk').value=localStorage.getItem('dy_pk')||'';pkState();
 $('d').valueAsDate=new Date();
-function sv(){localStorage.setItem('dy_pk',$('pk').value.trim());alert('Kaydedildi');}
-function pre(n){unl=false;const x=new Date();x.setDate(x.getDate()+n);$('d').valueAsDate=x;upd();}
-function upd(){const i=$('info');if(unl){i.textContent='♾️ SINIRSIZ LİSANS';return;}const f=Math.ceil((new Date($('d').value)-new Date())/864e5);i.textContent=f>=30000?'♾️ Sınırsız (yaklaşık 100 yıl)':f>=0?'✅ '+f+' günlük lisans':'⚠️ Geçersiz tarih';}
-$('d').addEventListener('change',()=>{unl=false;upd();});
-const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function gen(){
- const hwid=$('hwid').value.trim().toUpperCase();if(!hwid)return alert('Cihaz kodu boş olamaz');
- const pk=(localStorage.getItem('dy_pk')||$('pk').value).trim();if(!pk)return alert('Önce özel anahtarı kaydedin');
- const date=unl?'99991231':$('d').value.replace(/-/g,'');
- try{
-  const key=await crypto.subtle.importKey('pkcs8',b64(pk),{name:'Ed25519'},false,['sign']);
-  const sig=new Uint8Array(await crypto.subtle.sign({name:'Ed25519'},key,new TextEncoder().encode('DYR1|'+hwid+'|'+date)));
-  let s='';sig.forEach(c=>s+=String.fromCharCode(c));
-  const out=date+'.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  $('r').textContent=out;$('r').style.display='block';
- }catch(e){alert('İmzalanamadı: '+e.message+'\n(Tarayıcınız Ed25519 desteklemiyor olabilir; güncel Chrome/Safari kullanın.)');}
+
+function sv(){const v=$('pk').value.trim();if(!v)return toast('Özel anahtar boş',1);localStorage.setItem('dy_pk',v);pkState();$('kd').open=false;toast('Özel anahtar kaydedildi');}
+
+function mark(btn){document.querySelectorAll('.seg button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');}
+function pre(n,btn){const x=new Date();x.setDate(x.getDate()+n);$('d').valueAsDate=x;mark(btn);upd();}
+function daysLeft(){const v=$('d').value;if(!v)return NaN;const a=new Date(v+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);return Math.round((a-b)/864e5);}
+function upd(){
+  const i=$('info'),f=daysLeft();i.className='info';
+  if(isNaN(f)){i.textContent='⚠️ Tarih seçin';i.classList.add('err');}
+  else if(f>=30000){i.textContent='♾️ Sınırsız (yaklaşık 100 yıl)';i.classList.add('ok');}
+  else if(f>=0){i.textContent='✅ '+f+' günlük lisans';i.classList.add('ok');}
+  else{i.textContent='⚠️ Geçersiz tarih (geçmişte)';i.classList.add('err');}
 }
-function cp(){navigator.clipboard.writeText($('r').textContent);alert('Lisans kopyalandı!');}
-upd();
-</script></body></html>
+$('d').addEventListener('change',()=>{mark(null);upd();});
+
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function fmtDate(d){return d.slice(6,8)+'.'+d.slice(4,6)+'.'+d.slice(0,4);}
+let last='';
+
+async function gen(){
+  const hwid=$('hwid').value.trim().toUpperCase();
+  if(!hwid)return toast('Cihaz kodu boş olamaz',1);
+  const pk=(localStorage.getItem('dy_pk')||$('pk').value).trim();
+  if(!pk){$('kd').open=true;return toast('Önce özel anahtarı kaydedin',1);}
+  if(!$('d').value)return toast('Tarih seçin',1);
+  const date=$('d').value.replace(/-/g,'');
+  try{
+    const key=await crypto.subtle.importKey('pkcs8',b64(pk),{name:'Ed25519'},false,['sign']);
+    const sig=new Uint8Array(await crypto.subtle.sign({name:'Ed25519'},key,new TextEncoder().encode('DYR1|'+hwid+'|'+date)));
+    let s='';sig.forEach(c=>s+=String.fromCharCode(c));
+    const out=date+'.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    last=out;
+    $('key').textContent=out;
+    $('resExp').textContent=daysLeft()>=30000?'Sınırsız':'Bitiş: '+fmtDate(date);
+    $('res').style.display='block';
+    $('res').scrollIntoView({behavior:'smooth',block:'nearest'});
+    addHist(hwid,date,out);
+  }catch(e){
+    toast('İmzalanamadı: '+e.message+' (güncel Chrome/Safari kullanın)',1);
+  }
+}
+
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true;}catch(e){}
+  try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}
+}
+async function cp(){if(!last)return;toast(await copyText(last)?'Lisans anahtarı kopyalandı':'Kopyalanamadı, anahtara dokunup seçin',0);}
+function share(){
+  if(!last)return;
+  if(navigator.share)navigator.share({text:last}).catch(()=>{});
+  else cp();
+}
+
+/* Geçmiş: yalnızca bu tarayıcıda, cihaz kodu + bitiş + anahtar */
+function getH(){try{return JSON.parse(localStorage.getItem('dy_hist')||'[]');}catch(e){return[];}}
+function addHist(h,d,k){
+  const a=getH().filter(x=>x.k!==k);a.unshift({h:h,d:d,k:k,t:Date.now()});
+  localStorage.setItem('dy_hist',JSON.stringify(a.slice(0,15)));drawH();
+}
+function drawH(){
+  const a=getH(),el=$('hist');
+  if(!a.length){el.innerHTML='<div style="padding:6px 0">Henüz kayıt yok.</div>';return;}
+  el.innerHTML='';
+  a.forEach(x=>{
+    const r=document.createElement('div');r.className='h';
+    const l=document.createElement('div');
+    const b=document.createElement('b');b.textContent=x.h;
+    const s=document.createElement('span');s.textContent=(x.d>='20500101'?'Sınırsız':'Bitiş '+fmtDate(x.d))+' · '+new Date(x.t).toLocaleDateString('tr-TR');
+    l.appendChild(b);l.appendChild(s);
+    const c=document.createElement('button');c.textContent='Kopyala';
+    c.onclick=async()=>toast(await copyText(x.k)?'Kopyalandı':'Kopyalanamadı',0);
+    r.appendChild(l);r.appendChild(c);el.appendChild(r);
+  });
+}
+function clr(){if(confirm('Geçmiş silinsin mi?')){localStorage.removeItem('dy_hist');drawH();}}
+
+$('hwid').addEventListener('keydown',e=>{if(e.key==='Enter')gen();});
+drawH();upd();
+</script>
+</body>
+</html>
