@@ -1,124 +1,56 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Berber Sistem | Mobil Lisans</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-    <style>
-        :root {
-            --bg: #1e1e2e; --card: #2b2b3b; --accent: #8839ef; --text: #cdd6f4; --green: #a6e3a1;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg); color: var(--text);
-            display: flex; justify-content: center; align-items: center;
-            min-height: 100vh; margin: 0; padding: 10px;
-        }
-        .container {
-            background-color: var(--card); padding: 25px; border-radius: 20px;
-            width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        h2 { text-align: center; color: var(--accent); margin-bottom: 25px; }
-        label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; }
-        input {
-            width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 10px;
-            border: none; background: #181825; color: white; box-sizing: border-box;
-            font-size: 16px; text-align: center;
-        }
-        .btn-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
-        button {
-            padding: 12px; border: none; border-radius: 10px; cursor: pointer;
-            font-weight: bold; transition: 0.3s;
-        }
-        .preset-btn { background: #45475a; color: white; font-size: 12px; }
-        .generate-btn {
-            background: var(--accent); color: white; width: 100%;
-            font-size: 16px; margin-top: 10px; padding: 15px;
-        }
-        #result {
-            background: #11111b; color: var(--green); padding: 15px;
-            border-radius: 10px; text-align: center; font-family: monospace;
-            font-size: 20px; margin-top: 20px; word-break: break-all;
-            display: none; border: 1px dashed var(--green);
-        }
-        .info {
-            text-align: center; font-size: 13px; color: #9399b2;
-            margin-top: 10px; min-height: 40px;
-        }
-    </style>
-</head>
-<body>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lisans Paneli</title>
+<style>
+:root{--bg:#1e1e2e;--card:#2b2b3b;--accent:#8839ef;--text:#cdd6f4;--green:#a6e3a1}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:10px}
+.container{background:var(--card);padding:25px;border-radius:20px;width:100%;max-width:420px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+h2{text-align:center;color:var(--accent);margin:0 0 20px}
+label{display:block;margin-bottom:8px;font-weight:bold;font-size:14px}
+input,textarea{width:100%;padding:12px;margin-bottom:16px;border-radius:10px;border:none;background:#181825;color:#fff;box-sizing:border-box;font-size:15px;text-align:center}
+textarea{font-family:monospace;font-size:12px;height:70px}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+button{padding:12px;border:none;border-radius:10px;cursor:pointer;font-weight:bold}
+.p{background:#45475a;color:#fff;font-size:12px}.go{background:var(--accent);color:#fff;width:100%;font-size:16px;padding:15px}
+#r{background:#11111b;color:var(--green);padding:15px;border-radius:10px;text-align:center;font-family:monospace;font-size:13px;margin-top:16px;word-break:break-all;display:none;border:1px dashed var(--green)}
+.i{text-align:center;font-size:13px;color:#9399b2;min-height:22px;margin-bottom:10px}
+details{margin-top:18px;font-size:13px;color:#9399b2}summary{cursor:pointer}
+</style></head><body>
 <div class="container">
-    <h2>🔑 LİSANS PANELİ</h2>
-    
-    <label>Cihaz Kodu (UUID)</label>
-    <input type="text" id="uuid" placeholder="Cihaz kodunu girin...">
-
-    <label>Bitiş Tarihi</label>
-    <input type="date" id="expDate">
-
-    <div class="btn-group">
-        <button class="preset-btn" onclick="setPreset(30)">1 Ay</button>
-        <button class="preset-btn" onclick="setPreset(180)">6 Ay</button>
-        <button class="preset-btn" onclick="setPreset(365)">1 Yıl</button>
-        <button class="preset-btn" onclick="setPreset(36500)">♾️ Sınırsız</button>
-    </div>
-
-    <div id="dateInfo" class="info"></div>
-
-    <button class="generate-btn" onclick="generateKey()">ANAHTAR OLUŞTUR</button>
-
-    <div id="result" onclick="copyResult()"></div>
+<h2>🔑 LİSANS PANELİ</h2>
+<label>Cihaz Kodu (HWID)</label><input id="hwid" placeholder="Müşterinin makine kimliği">
+<label>Bitiş Tarihi</label><input type="date" id="d">
+<div class="g"><button class="p" onclick="pre(30)">1 Ay</button><button class="p" onclick="pre(180)">6 Ay</button><button class="p" onclick="pre(365)">1 Yıl</button><button class="p" onclick="pre(-1)">♾️ Sınırsız</button></div>
+<div class="i" id="info"></div>
+<button class="go" onclick="gen()">ANAHTAR OLUŞTUR</button>
+<div id="r" onclick="cp()"></div>
+<details id="kd"><summary>Özel anahtar (yalnızca bu cihazda saklanır)</summary>
+<p>Özel anahtarı bir kez yapıştırın. Bu sayfada veya depoda saklanmaz; tarayıcınızın yerel belleğinde durur.</p>
+<textarea id="pk" placeholder="Özel anahtar..."></textarea><button class="p" style="width:100%" onclick="sv()">Kaydet</button></details>
 </div>
-
 <script>
-    const GIZLI_TUZ = "Berber_V1_2025_Ozel_Sifre_99";
-
-    // Bugünün tarihini varsayılan yap
-    document.getElementById('expDate').valueAsDate = new Date();
-
-    function setPreset(days) {
-        let date = new Date();
-        date.setDate(date.getDate() + days);
-        document.getElementById('expDate').valueAsDate = date;
-        updateInfo();
-    }
-
-    function updateInfo() {
-        const selected = new Date(document.getElementById('expDate').value);
-        const diff = Math.ceil((selected - new Date()) / (1000 * 60 * 60 * 24));
-        const info = document.getElementById('dateInfo');
-        
-        if (diff > 30000) info.innerHTML = "♾️ SINIRSIZ LİSANS";
-        else if (diff >= 0) info.innerHTML = `✅ ${diff} Günlük Lisans`;
-        else info.innerHTML = "⚠️ Geçersiz Tarih!";
-    }
-
-    function generateKey() {
-        const uuid = document.getElementById('uuid').value.trim();
-        const dateVal = document.getElementById('expDate').value.replace(/-/g, ""); // YYYYMMDD
-        
-        if (!uuid) { alert("UUID Boş Olamaz!"); return; }
-
-        const rawString = uuid + dateVal + GIZLI_TUZ;
-        const hash = CryptoJS.SHA256(rawString).toString().substring(0, 12).toUpperCase();
-        
-        const finalKey = `${dateVal}-${hash}`;
-        const resDiv = document.getElementById('result');
-        resDiv.innerText = finalKey;
-        resDiv.style.display = "block";
-    }
-
-    function copyResult() {
-        const text = document.getElementById('result').innerText;
-        navigator.clipboard.writeText(text);
-        alert("Lisans kopyalandı!");
-    }
-
-    document.getElementById('expDate').addEventListener('change', updateInfo);
-</script>
-
-</body>
-</html>
+const $=id=>document.getElementById(id);let unl=false;
+$('pk').value=localStorage.getItem('dy_pk')||'';if(!$('pk').value)$('kd').open=true;
+$('d').valueAsDate=new Date();
+function sv(){localStorage.setItem('dy_pk',$('pk').value.trim());alert('Kaydedildi');}
+function pre(n){unl=n<0;const x=new Date();if(!unl)x.setDate(x.getDate()+n);$('d').valueAsDate=x;upd();}
+function upd(){const i=$('info');if(unl){i.textContent='♾️ SINIRSIZ LİSANS';return;}const f=Math.ceil((new Date($('d').value)-new Date())/864e5);i.textContent=f>=0?'✅ '+f+' günlük lisans':'⚠️ Geçersiz tarih';}
+$('d').addEventListener('change',()=>{unl=false;upd();});
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function gen(){
+ const hwid=$('hwid').value.trim().toUpperCase();if(!hwid)return alert('Cihaz kodu boş olamaz');
+ const pk=(localStorage.getItem('dy_pk')||$('pk').value).trim();if(!pk)return alert('Önce özel anahtarı kaydedin');
+ const date=unl?'99991231':$('d').value.replace(/-/g,'');
+ try{
+  const key=await crypto.subtle.importKey('pkcs8',b64(pk),{name:'Ed25519'},false,['sign']);
+  const sig=new Uint8Array(await crypto.subtle.sign({name:'Ed25519'},key,new TextEncoder().encode('DYR1|'+hwid+'|'+date)));
+  let s='';sig.forEach(c=>s+=String.fromCharCode(c));
+  const out=date+'.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  $('r').textContent=out;$('r').style.display='block';
+ }catch(e){alert('İmzalanamadı: '+e.message+'\n(Tarayıcınız Ed25519 desteklemiyor olabilir; güncel Chrome/Safari kullanın.)');}
+}
+function cp(){navigator.clipboard.writeText($('r').textContent);alert('Lisans kopyalandı!');}
+upd();
+</script></body></html>
